@@ -9,7 +9,12 @@
 - [Scope](#scope)
 	- [Uses cases](#uses-cases)
 	- [Out of Scope (Not supported)](#out-of-scope-not-supported)
-
+- [Architecture](#architecture)
+  - [Diagrams](#diagrams)
+  - [Data model](#data-model)
+- [Limitations & Unknowns](#limitations--unknowns)
+- [Data structures](#data-structures)
+- [Costs](#costs)
 
 ### Requirements of the system
 
@@ -40,6 +45,13 @@ Just design the system of backend, not the frontend
 
 ### Overview
 
+The CamereReviews company needs a system to allow that photografers proffesionals upload and publish reviews of cameras for anywhere can research and purcharse the review through the portal.
+The company has a team of developers specialized in frontend that will develop a portal to allow that editors upload the reviews and the users can see them, and they have requested that you as a backend specialist, provide a system, including **API** that allow to do the following:
+
+- Upload reviews of cameras
+- Get the content of reviews to show them in the portal view in web and mobile versions
+- Handle of users for editors (not include visitors)
+- It's planned to distribute mostly in **America Sur** where is the biggest market, but also has sales in **North America**, **Europe** and very few in **Asia**.
 
 
 ### Scope
@@ -50,12 +62,38 @@ Just design the system of backend, not the frontend
 - As a **publisher** I want to create and upload a review of a camera
 - As a **publisher** I want to edit reviews of a camera after I published it
 - As a **publisher** I want to delete reviews of a camera after I published it
+- As **publisher** admin I want to create, edit and remove users
+- As **publisher** admin I want to create, edit and remove roles (Publisher and Publisher admin)
 - As a **reader** I want to read reviews of a camera
 - As a **reader** I don't need to login to read reviews
+- As a **reader** I want to filter through categories of cameras
 
 #### Out of Scope (Not supported)
 - No needs to support users(**readers**) to create reviews - **Review publisher**
 - Not support users(**publishers**) to create reviews in another continent = **Review publisher**
-- As a **publisher** admin I want to create, edit and remove users
-- As a **publisher** admin I want to create, edit and remove roles
+- As a **publisher** I'd like to get analytics of my reviews
+- As a **publisher** admin I want to have more roles than just Publisher and Publisher admin
 - As a **publisher** I'd like to give feedback to reviews
+- As a **reader** I'd like to register, login and logout
+- As a **reader** I'd like to recover my password if I forgot it
+- As a **reader** I'd like to save reviews as favorites
+- As a **reader** and **publisher** I'd like to see the reviews in my language
+- As a **reader** and **publisher** I'd like to comment reviews
+
+
+### Architecture
+
+
+### Diagrams
+
+
+### Data model
+
+
+### Limitations & Unknowns
+
+
+### Data structures
+
+
+### Costs
