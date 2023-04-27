@@ -20,7 +20,7 @@
 
 Just design the system of backend, not the frontend
 
-**Review Lecture**
+**Review reader**
 - Just get content of reviews **GET**
 - ***Thousand of users(1000+ readers)*** can see the reviews
 - They must be able to see the reviews around the world
@@ -28,7 +28,7 @@ Just design the system of backend, not the frontend
 - In case, the reviews is more  than **100** reviews, the response should be paginated
 - What's going on if the server is down? (Cache, CDN, etc)
 
-**Review Publisher**
+**Review publisher**
 - Create, edit and remove reviews of cameras (**POST**, **PUT**, **DELETE**)
 - **10 Users** can create reviews
 - Service must be available 24/7 
@@ -62,8 +62,10 @@ The company has a team of developers specialized in frontend that will develop a
 - As a **publisher** I want to create and upload a review of a camera
 - As a **publisher** I want to edit reviews of a camera after I published it
 - As a **publisher** I want to delete reviews of a camera after I published it
-- As **publisher** admin I want to create, edit and remove users
-- As **publisher** admin I want to create, edit and remove roles (Publisher and Publisher admin)
+- As a **publisher** admin I want to create, edit and remove users
+- As a **publisher** admin I want to create, edit and remove roles (Publisher and Publisher admin)
+- As a **publisher** I want to publish my reviews in less than 300 seconds
+- As a **reader** I want to se reviews of a camera in less than 10 seconds
 - As a **reader** I want to read reviews of a camera
 - As a **reader** I don't need to login to read reviews
 - As a **reader** I want to filter through categories of cameras
@@ -83,6 +85,15 @@ The company has a team of developers specialized in frontend that will develop a
 
 ### Architecture
 
+Architecture willd developed in multiples phases. The first step will be developed the archicture without mention any tecnologie DevOps.
+
+**Phase 1 Description**
+Review app will have a API gateway(management) as a main service to handle access, auth and the unique endpoint amound services ReviewReader and ReviewPublisher will implement a database NoSQL to make queries as fast as it can, actually it will be cache and database, otherwise it will have a service to authenticate users and their own database and cache too. Also we have to talk about ReviewReader, it will get more complexity to improve performance and scability for the future. This service will be handle by a load balancer to distribute the traffic and a Horizontal scaling or Horizontal container to improve performance and scability. How you can looks in the diagram below.
+
+![Phase 1](https://user-images.githubusercontent.com/81209181/235003031-6b16585d-1a52-48b6-a14e-d5601c65e1b6.png)
+
+Something really important is other service that architecture will have, it'll be a service to migrate data from database SQL (ReviewPublisher) to Database SQL (Review Reader).
+
 
 ### Diagrams
 
@@ -92,6 +103,12 @@ The company has a team of developers specialized in frontend that will develop a
 
 ### Limitations & Unknowns
 
+- Email notifications
+- Not support **Review publisher** to create reviews in another continent
+- Users(**readers**) can't login and register
+- **Payment gateway** to pay for the reviews
+- Search|Lookup functionality for reviews
+- Not authentication to get reviews
 
 ### Data structures
 
