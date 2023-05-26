@@ -87,13 +87,36 @@ The company has a team of developers specialized in frontend that will develop a
 
 Architecture willd developed in multiples phases. The first step will be developed the archicture without mention any tecnologie DevOps.
 
-**Phase 1 Description**
+**Phase 1 Description General without Technologies**
 Review app will have a API gateway(management) as a main service to handle access, auth and the unique endpoint amound services ReviewReader and ReviewPublisher will implement a database NoSQL to make queries as fast as it can, actually it will be cache and database, otherwise it will have a service to authenticate users and their own database and cache too. Also we have to talk about ReviewReader, it will get more complexity to improve performance and scability for the future. This service will be handle by a load balancer to distribute the traffic and a Horizontal scaling or Horizontal container to improve performance and scability. How you can looks in the diagram below.
 
 ![Phase 1](https://user-images.githubusercontent.com/81209181/235003031-6b16585d-1a52-48b6-a14e-d5601c65e1b6.png)
 
 Something really important is other service that architecture will have, it'll be a service to migrate data from database SQL (ReviewPublisher) to Database SQL (Review Reader).
 
+
+**Phase 2 Description Specific without Technologies**
+
+- API Gateway: It'll be a service intermediary between the client and the server (**ReviewPublisher** and Load Balancer (**ReviewReader**)), this will handle all request HTTP.
+- Load balancer: It'll  handle incomin traffic accross services just for ReviewReader.
+- ReviewPublisher: It'll be a service that allows publishers to create, edit and remove reviews of cameras.
+- Auth: It'll work as a service to authenticate users and it'll be used just by ReviewPublisher.
+  - Cache
+  - Database
+- Service of Migration: It'll migrate data from NoSQL Database (**ReviewPublisher**) to SQL Database (**ReviewReader**).
+- Review Reader: It'll be a service that allows readers to get content of reviews of cameras.
+	- Cache
+	- Database
+  
+**Phase 3 Description with technologies DevOps**
+
+![Phase 2](https://github.com/SebasttianDaza/ReviewApp/assets/81209181/b4ce8861-266c-420a-a734-12fb84e28405)
+
+- [API Management Azure](ttps://azure.microsoft.com/en-us/products/api-management/) **API Gateway** [To learn more](ttps://learn.microsoft.com/en-us/azure/api-management/self-hosted-gateway-overview).
+- [Azure Load Balancer](https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview) **Load Balancer**
+- [Azure APP Service](https://azure.microsoft.com/en-us/products/app-service) **ReviewPublisher** -- [Azure Database for MySQL](https://azure.microsoft.com/en-us/products/mysql) **Database MySQL** -- [Azure Cache for redis](https://azure.microsoft.com/en-us/products/cache) **Redis**
+- [Azure Functions](https://azure.microsoft.com/en-us/products/functions) **Auth** -- [Azure Cache for redis](https://azure.microsoft.com/en-us/products/cache) **Redis** -- [Azure Database for MySQL](https://azure.microsoft.com/en-us/products/mysql) **Database MySQL**
+- [Azure Container Apps](https://azure.microsoft.com/en-us/products/container-apps) **Horizontal container with Review Reader** -- Redis and MongoDB
 
 ### Diagrams
 
@@ -109,6 +132,7 @@ Something really important is other service that architecture will have, it'll b
 - **Payment gateway** to pay for the reviews
 - Search|Lookup functionality for reviews
 - Not authentication to get reviews
+- Migrate a lot of data from NoSQL Database when Horizontal scaling will get many instances of MySQL Database, Will it be a problem? Will it be slower?
 
 ### Data structures
 
