@@ -10,7 +10,6 @@
 	- [Uses cases](#uses-cases)
 	- [Out of Scope (Not supported)](#out-of-scope-not-supported)
 - [Architecture](#architecture)
-  - [Diagrams](#diagrams)
   - [Data model](#data-model)
 - [Limitations & Unknowns](#limitations--unknowns)
 - [Data structures](#data-structures)
@@ -88,11 +87,13 @@ The company has a team of developers specialized in frontend that will develop a
 Architecture willd developed in multiples phases. The first step will be developed the archicture without mention any tecnologie DevOps.
 
 **Phase 1 Description General without Technologies**
-Review app will have a API gateway(management) as a main service to handle access, auth and the unique endpoint amound services ReviewReader and ReviewPublisher will implement a database NoSQL to make queries as fast as it can, actually it will be cache and database, otherwise it will have a service to authenticate users and their own database and cache too. Also we have to talk about ReviewReader, it will get more complexity to improve performance and scability for the future. This service will be handle by a load balancer to distribute the traffic and a Horizontal scaling or Horizontal container to improve performance and scability. How you can looks in the diagram below.
+Review app will have a API gateway(management) as a main service to handle access, auth and the unique endpoint amound services ReviewReader and ReviewPublisher will implement a database MySQL to make queries as fast as it can, actually it will be cache and database, otherwise it will have a service to authenticate users and their own database and cache too. Also we have to talk about ReviewReader, it will get more complexity to improve performance and scability for the future. This service will be handle by a load balancer to distribute the traffic and a Horizontal scaling or Horizontal container to improve performance and scability. How you can looks in the diagram below.
 
-![Phase 1](https://user-images.githubusercontent.com/81209181/235003031-6b16585d-1a52-48b6-a14e-d5601c65e1b6.png)
+**Architecture Diagram**
 
-Something really important is other service that architecture will have, it'll be a service to migrate data from database SQL (ReviewPublisher) to Database SQL (Review Reader).
+![Phase 1](https://github.com/SebasttianDaza/ReviewApp/assets/81209181/2e7a60d8-acc3-41b3-872a-b37cc8e1264d)
+
+Something really important is other service that architecture will have, it'll be a service to migrate data from database MySQL (ReviewPublisher) to database NoSQL (Review Reader).
 
 
 **Phase 2 Description Specific without Technologies**
@@ -110,6 +111,8 @@ Something really important is other service that architecture will have, it'll b
   
 **Phase 3 Description with technologies DevOps**
 
+**Architecture Diagram**
+
 ![Phase 2](https://github.com/SebasttianDaza/ReviewApp/assets/81209181/b4ce8861-266c-420a-a734-12fb84e28405)
 
 - [API Management Azure](ttps://azure.microsoft.com/en-us/products/api-management/) **API Gateway** [To learn more](ttps://learn.microsoft.com/en-us/azure/api-management/self-hosted-gateway-overview).
@@ -118,8 +121,32 @@ Something really important is other service that architecture will have, it'll b
 - [Azure Functions](https://azure.microsoft.com/en-us/products/functions) **Auth** -- [Azure Cache for redis](https://azure.microsoft.com/en-us/products/cache) **Redis** -- [Azure Database for MySQL](https://azure.microsoft.com/en-us/products/mysql) **Database MySQL**
 - [Azure Container Apps](https://azure.microsoft.com/en-us/products/container-apps) **Horizontal container with Review Reader** -- Redis and MongoDB
 
-### Diagrams
+**Phase 4 End to End flow between services**
 
+**Flow Diagram as Publisher Auth**
+- User as a **publisher**
+	1. User as a **publisher** will access to ReviewPublisher through API Management Azure or API Gateway.
+	2. Then API Management Azure will redirect the request to ReviewPublisher. Request will be handle first by API Management Azure and then by ReviewPublisher.
+	3. ReviewPublisher will handle the request; the first step will be authenticate the user through Auth service. 
+	4. So ReviewPublisher will send a request to Auth service to authenticate the user. Auth service will handle the request and will send a response to ReviewPublisher.
+	5. Auth service looks into Azure Cache for redis if the user is authenticated or already exists.
+	6. If the user is authenticated or already exists, Auth service will send a response to ReviewPublisher.
+	7. If the user is not into Azure Cache for redis, Auth service will do a query to MySQL Database and will send a response to ReviewPublisher.
+	8. ReviewPublisher will handle the response and will send a response to API Management Azure.
+	9. User as a **publisher** will get a response from ReviewPublisher through API Management Azure and will be able to create, edit and remove reviews of cameras if the user is authenticated.
+
+![Flow diagram as a publisher](https://github.com/SebasttianDaza/ReviewApp/assets/81209181/4cef8d9d-eac3-48ce-87fc-cebaf9c7dfc6)
+
+**Flow Diagram as Publisher Create, Edit and Remove review**
+	1. User as a **publisher** have to be authenticated to create, edit and remove reviews of cameras. If the user is not authenticated, look at the flow diagram as a publisher auth.
+	2. User as a **publisher** will create, edit and remove reviews of cameras through API Management Azure or API Gateway.
+	3. Then request will be handle first by API Management Azure and then by ReviewPublisher.
+	4. If the request is **Get reviews**, ReviewPublisher looks into Azure Cache for redis if the review already there and if so, ReviewPublisher will send a response to API Management Azure. Otherwise, ReviewPublisher will do a query to MySQL Database, save it in Azure Cache for redis and return the response to API Management Azure.
+	5. If the request is **Create review**, ReviewPublisher looks into Azure Cache for redis if the review already exists and otherwise, ReviewPublisher will do a query to MySQL Database, save it in Azure Cache for redis and return the response to API Management Azure.
+	6. If the request is **Edit review**, ReviewPublisher will do a query to MySQL Database, update it in Azure Cache for redis and return the response to API Management Azure
+	7. If the request is **Remove review**, ReviewPublisher will do a query to MySQL Database, delete it in Azure Cache for redis and return the response to API Management Azure
+
+![Flow diagram as a publisher create, edit and remove review](https://github.com/SebasttianDaza/ReviewApp/assets/81209181/eed5f130-04ae-4f36-815f-f19f642c7597)
 
 ### Data model
 
