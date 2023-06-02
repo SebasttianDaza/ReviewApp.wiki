@@ -138,6 +138,7 @@ Something really important is other service that architecture will have, it'll b
 ![Flow diagram as a publisher](https://github.com/SebasttianDaza/ReviewApp/assets/81209181/4cef8d9d-eac3-48ce-87fc-cebaf9c7dfc6)
 
 **Flow Diagram as Publisher Create, Edit and Remove review**
+- User as a **publisher**
 	1. User as a **publisher** have to be authenticated to create, edit and remove reviews of cameras. If the user is not authenticated, look at the flow diagram as a publisher auth.
 	2. User as a **publisher** will create, edit and remove reviews of cameras through API Management Azure or API Gateway.
 	3. Then request will be handle first by API Management Azure and then by ReviewPublisher.
