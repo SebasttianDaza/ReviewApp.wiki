@@ -147,7 +147,7 @@ Something really important is other service that architecture will have, it'll b
 	6. If the request is **Edit review**, ReviewPublisher will do a query to MySQL Database, update it in Azure Cache for redis and return the response to API Management Azure
 	7. If the request is **Remove review**, ReviewPublisher will do a query to MySQL Database, delete it in Azure Cache for redis and return the response to API Management Azure
 
-![Flow diagram as a publisher create, edit and remove review](https://github.com/SebasttianDaza/ReviewApp/assets/81209181/eed5f130-04ae-4f36-815f-f19f642c7597)
+![Flow diagram as a publisher create, edit and remove review](https://github.com/SebasttianDaza/ReviewApp/assets/81209181/85bb34b2-0c37-4858-bb46-ef42e8103e9d)
 
 **Flow diagram as a reader**
 - User as a **reader**
@@ -166,7 +166,7 @@ Something really important is other service that architecture will have, it'll b
 
 ### Data model
 
-
+Soon
 ### Limitations & Unknowns
 
 - Email notifications
