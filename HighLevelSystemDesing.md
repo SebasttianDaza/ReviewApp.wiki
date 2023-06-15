@@ -41,6 +41,13 @@ Just design the system of backend, not the frontend
 - API: application program interface
 - Readers: Users that just read the reviews
 - Publishers: Users that create, edit and remove reviews
+- API Management Azure: Azure API Management is a service that you can use to publish, secure, transform, maintain, and monitor APIs.
+- Azure Load Balancer: Azure Load Balancer delivers high availability and network performance to your applications.
+- Azuer App Service: Azure App Service is an HTTP-based service for hosting web applications, REST APIs, and mobile back ends.
+- Azure Functions: Azure Functions is a serverless compute service that enables you to run code on-demand without having to explicitly provision or manage infrastructure.
+- Azure Database for MySQL: Azure Database for MySQL is a relational database service based on the open-source MySQL Server engine.
+- Azure Cache for redis: Azure Cache for Redis is a fully managed, open-source compatible in-memory data store that powers fast, high-performing applications.
+- Azure Container APPs: Azure Container Apps is a fully managed service that allows you to deploy and run containerized apps without having to manage servers or clusters.
 
 ### Overview
 
